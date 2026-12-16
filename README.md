@@ -1,5 +1,10 @@
 # tilemath
 
+[![CI](https://github.com/eddieland/tilemath/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eddieland/tilemath/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/tilemath)](https://pypi.org/project/tilemath/)
+[![Python versions](https://img.shields.io/pypi/pyversions/tilemath)](https://pypi.org/project/tilemath/)
+[![License](https://img.shields.io/github/license/eddieland/tilemath)](https://github.com/eddieland/tilemath/blob/main/LICENSE)
+
 A modern, type-safe Python library for spherical mercator coordinate and tile utilities. Designed as an API-compatible replacement for [mercantile](https://github.com/mapbox/mercantile) with full type safety and minimal dependencies.
 
 ## Features
