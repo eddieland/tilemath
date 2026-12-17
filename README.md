@@ -7,6 +7,10 @@
 
 A modern, type-safe Python library for spherical mercator coordinate and tile utilities. Designed as an API-compatible replacement for [mercantile](https://github.com/mapbox/mercantile) with full type safety and minimal dependencies.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eddieland/tilemath/main/docs/logo.png" width="350" alt="tilemath logo"/>
+</p>
+
 ## Features
 
 - **Full Type Safety**: Complete type annotations for all functions and classes
