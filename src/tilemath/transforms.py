@@ -83,7 +83,7 @@ class Transform:
     def inverse(self) -> Self:
         """Returns the inverse transformation."""
         # Once make_inverse_transform is implemented, could use that instead
-        return self.__class__(matrix=np.linalg.inv(self.matrix))  # type: ignore[arg-type]
+        return self.__class__(matrix=np.asarray(np.linalg.inv(self.matrix), dtype=np.float64))
 
     def transform_point(self, x: float, y: float) -> tuple[float, float]:
         """Transform a single point."""
@@ -174,7 +174,7 @@ def make_inverse_transform(tilerange: TileRange, zoom: int) -> NDArray[np.float6
         (3, 3)
     """
     forward_transform = make_transform(tilerange, zoom)
-    return np.linalg.inv(forward_transform)  # type: ignore[return-value]
+    return np.asarray(np.linalg.inv(forward_transform), dtype=np.float64)
 
 
 def transform_point(affine: NDArray[np.float64], x: float, y: float) -> tuple[float, float]:
