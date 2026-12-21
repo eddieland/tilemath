@@ -73,7 +73,7 @@ def get_zoom(tiles: Sequence[tuple[int, int, int]]) -> int:
         Zoom level of the tiles.
     """
 
-def filter_features(features: Iterable[dict[str, Any]]) -> Generator[dict[str, Any], None, None]:
+def filter_features(features: Iterable[dict[str, Any]]) -> Generator[dict[str, Any]]:
     """Filter GeoJSON features.
 
     Args:
@@ -92,7 +92,7 @@ class Unprojecter:
     def __init__(self) -> None:
         """Initialize the unprojector."""
 
-    def xy_to_lng_lat(self, coordinates: Sequence[tuple[float, float]]) -> Generator[tuple[float, float], None, None]:
+    def xy_to_lng_lat(self, coordinates: Sequence[tuple[float, float]]) -> Generator[tuple[float, float]]:
         """Convert web mercator coordinates to longitude/latitude.
 
         Args:

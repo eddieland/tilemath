@@ -238,7 +238,7 @@ def quadkey_to_tile(qk: str) -> Tile:
 
 def tiles(
     west: float, south: float, east: float, north: float, zooms: int | Sequence[int], truncate: bool = False
-) -> Generator[Tile, None, None]:
+) -> Generator[Tile]:
     """Get the tiles overlapped by a geographic bounding box.
 
     Args:
