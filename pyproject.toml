@@ -146,8 +146,8 @@ convention = "google" # Enforce Google-style docstrings
 mypy_path = "src:typings"
 
 # Strict mypy configuration
+# No python_version: mypy checks for the Python that runs it, whose numpy stubs may need that version.
 platform = "linux"
-python_version = "3.11"
 strict = true
 
 # Additional strict settings beyond the basic strict mode
