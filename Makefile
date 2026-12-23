@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: default install lint test upgrade build clean agent-rules fmt
+.PHONY: default install lint test upgrade build clean fmt
 
 ### Makefile
 
@@ -43,5 +43,4 @@ clean: ## Clean up build artifacts and caches
 	-rm -rf .pytest_cache/
 	-rm -rf .mypy_cache/
 	-rm -rf .venv/
-	-rm -rf CLAUDE.md AGENTS.md
 	-find . -type d -name "__pycache__" -exec rm -rf {} +
