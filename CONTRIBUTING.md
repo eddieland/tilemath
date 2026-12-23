@@ -48,12 +48,12 @@ uv python install 3.13  # or 3.11, 3.12
 The project includes a Makefile with convenient shortcuts:
 
 ```shell
-# Complete development cycle (sync, lint, test):
+# List the targets:
 make
 
 # Individual operations:
 make install    # Install/sync all dependencies
-make lint       # Run ruff formatting and basedpyright type checking
+make lint       # Run ruff, mypy and codespell checks
 make test       # Execute test suite
 make build      # Create distribution packages
 make clean      # Remove build artifacts
@@ -67,7 +67,7 @@ make upgrade    # Update dependencies to latest compatible versions
 make test
 
 # Specific test with output:
-uv run pytest -s src/tilemath/some_test.py
+uv run pytest -s tests/test_transforms.py
 
 # All tests with verbose output:
 uv run pytest -v
@@ -109,7 +109,7 @@ uv tool install --editable .
 ### Recommended Extensions (VSCode/Cursor/Windsurf)
 
 - [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
-- [Based Pyright](https://marketplace.visualstudio.com/items?itemName=detachhead.basedpyright) for type checking
+- [Mypy Type Checker](https://marketplace.visualstudio.com/items?itemName=ms-python.mypy-type-checker) for type checking
 
 ### Virtual Environment
 
@@ -130,7 +130,7 @@ source .venv/bin/activate
 
 3. **Test thoroughly:**
    ```shell
-   make  # Runs sync, lint, and test
+   make install lint test
    ```
 
 4. **Commit and push:**
@@ -178,7 +178,7 @@ Simply repeat the release creation process with a new version tag. The automatio
 ## Resources
 
 - [uv documentation](https://docs.astral.sh/uv/)
-- [basedpyright documentation](https://docs.basedpyright.com/latest/)
+- [mypy documentation](https://mypy.readthedocs.io/)
 - [Project repository](https://github.com/eddieland/tilemath)
 
 ## Questions?

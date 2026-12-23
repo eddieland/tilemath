@@ -17,11 +17,13 @@ uv build                                # the wheel and sdist, versioned from th
 
 Always use `uv` to run code and manage dependencies (`uv sync`, `uv run`, `uv add`); never `pip` or `python` directly.
 
+Plain `make` only prints the targets.
+
 ## How to work
 
 - Work on a branch and open a pull request; never push to `main`. One concern per pull request, kept small.
-- Pull requests are squash-merged, so the title becomes the commit on `main`: write one a person can read, with a
-  conventional commit prefix.
+- Pull requests are squash-merged, so the title (or a single commit's subject) becomes the commit on `main`: give both
+  the same words, ones a person can read, with a conventional commit prefix.
 - Before you open one, run `make fmt`, `make lint` and `make test`: no lint warning, no type error, no failing test. Say
   in it what changed, how you checked it and what you could not check.
 - Open it as a draft. A fresh reviewer (an agent that did not write it) reads the diff, and its findings are settled,
@@ -39,8 +41,9 @@ Always use `uv` to run code and manage dependencies (`uv sync`, `uv run`, `uv ad
   tilemath no longer matches. `tests/mercantile/test_fuzzing.py` compares the two libraries on generated input.
 - Only `tilemath.transforms` imports numpy, which is the `numpy` extra. The rest runs without it: keep it so.
 - `typings/` holds hand-written stubs for mercantile and supermercado, which have no types. They serve the tests, and
-  are not shipped.
-- Python 3.10 is supported, and CI also runs on macOS and Windows.
+  are not in the wheel.
+- Python 3.10 is supported, so import `Self` and `override` from `typing_extensions` (a runtime dependency), not
+  `typing`. CI also runs on macOS and Windows.
 
 ## Conventions the linter does not check
 
