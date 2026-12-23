@@ -107,7 +107,7 @@ make install
 make test
 
 # Run specific test file
-uv run pytest tests/test_mercantile_upstream.py -v
+uv run pytest tests/mercantile/test_upstream.py -v
 ```
 
 ### Code Quality
@@ -117,7 +117,7 @@ uv run pytest tests/test_mercantile_upstream.py -v
 make lint
 
 # Run everything (install, lint, test)
-make
+make install lint test
 ```
 
 ## Contributing
