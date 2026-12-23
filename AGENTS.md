@@ -33,7 +33,8 @@ Always use `uv` to run code and manage dependencies (`uv sync`, `uv run`, `uv ad
 ## Traps
 
 - `src/tilemath/mercantile/` promises to be 100% API compatible with mercantile: its names, arguments, results and
-  errors. mercantile itself is a dev dependency, so compare with it before you change what a function returns or accepts.
+  errors. mercantile itself is a dev dependency, so compare with it before you change what a function returns or
+  accepts.
 - `tests/mercantile/test_upstream.py` holds mercantile's own tests, adapted to this repository: a failure there means
   tilemath no longer matches. `tests/mercantile/test_fuzzing.py` compares the two libraries on generated input.
 - Only `tilemath.transforms` imports numpy, which is the `numpy` extra. The rest runs without it: keep it so.
