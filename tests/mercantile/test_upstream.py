@@ -307,7 +307,7 @@ def test_children_multi() -> None:
 
 def test_child_fractional_zoom() -> None:
     with pytest.raises(mercantile.InvalidZoomError) as e:
-        mercantile.children((243, 166, 9), zoom=10.2)  # type: ignore[arg-type]
+        mercantile.children((243, 166, 9), zoom=10.2)  # pyrefly: ignore[bad-argument-type]  # wrong on purpose
     assert "zoom must be greater than" in str(e.value)
 
 
@@ -319,7 +319,7 @@ def test_child_bad_tile_zoom() -> None:
 
 def test_parent_bad_tile_zoom() -> None:
     with pytest.raises(mercantile.InvalidZoomError) as e:
-        mercantile.parent((243.3, 166.2, 9), zoom=10)  # type: ignore[arg-type]
+        mercantile.parent((243.3, 166.2, 9), zoom=10)  # pyrefly: ignore[bad-argument-type]  # wrong on purpose
     assert "zoom must be less than" in str(e.value)
 
 
@@ -451,7 +451,7 @@ def test_arg_parse(
 def test_arg_parse_error(args: tuple[int, int] | tuple[int, int, int, int]) -> None:
     """Helper function raises exception as expected"""
     with pytest.raises(mercantile.TileArgParsingError):
-        mercantile._parse_tile_arg(args)  # type: ignore
+        mercantile._parse_tile_arg(args)  # pyrefly: ignore[bad-argument-type]  # wrong on purpose
 
 
 @composite

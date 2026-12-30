@@ -25,22 +25,16 @@ repos:
         language: system
         types: [python]
         require_serial: true
-      - id: mypy
-        name: mypy
-        entry: mypy
+      # The whole project, as `make lint` does: a type error can sit in a file the commit did not touch.
+      - id: pyrefly
+        name: pyrefly
+        entry: uv run --no-sync pyrefly check
         language: system
-        types: [python]
-        require_serial: true
+        types_or: [python, pyi, toml]
+        pass_filenames: false
 
       - id: ruff
         name: ruff
         entry: ruff check
         language: system
         types: [python]
-
-      - id: mypy
-        name: mypy
-        entry: mypy
-        language: system
-        types: [python]
-        require_serial: true

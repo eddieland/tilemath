@@ -302,7 +302,7 @@ class TestFeatureEdgeCases:
     def test_invalid_tile_args_raises_error(self) -> None:
         """Test that invalid tile arguments raise TileArgParsingError."""
         with pytest.raises(TileArgParsingError):
-            feature("invalid")  # type: ignore[arg-type]
+            feature("invalid")  # pyrefly: ignore[bad-argument-type]  # wrong on purpose
 
         with pytest.raises(TileArgParsingError):
             feature(1, 2)  # Missing z coordinate

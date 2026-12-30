@@ -62,7 +62,7 @@ dev = [
     "codespell>=2.4.1",
     "hypothesis>=6.135.11",
     "mercantile>=1.2.1",
-    "mypy>=1.8.0",
+    "pyrefly>=1.5.3",
     "pytest>=8.3.5",
     "pytest-sugar>=1.0.0",
     "ruff>=0.11.9",
@@ -142,44 +142,21 @@ convention = "google" # Enforce Google-style docstrings
 # Suppress docstring rules for tests
 "tests/**/*.py" = ["D"]
 
-[tool.mypy]
-mypy_path = "src:typings"
+# Strict preset. Tests are a package under the repository root. The stubs in `typings/` need no path: pyrefly looks there
+# by itself.
+[tool.pyrefly]
+preset = "strict"
+project-includes = ["src", "tests"]
+search-path = ["src", "."]
 
-# Strict mypy configuration
-# No python_version: mypy checks for the Python that runs it, whose numpy stubs may need that version.
-platform = "linux"
-strict = true
-
-# Additional strict settings beyond the basic strict mode
-warn_return_any = true
-warn_unused_configs = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_no_return = true
-warn_unreachable = true
-disallow_any_generics = true
-disallow_any_unimported = true
-disallow_subclassing_any = true
-disallow_untyped_calls = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-disallow_untyped_decorators = true
-check_untyped_defs = true
-no_implicit_optional = true
-strict_optional = true
-strict_equality = true
-strict_concatenate = true
-
-# Error output settings
-show_error_codes = true
-show_column_numbers = true
-show_error_context = true
-pretty = true
-
-# Import discovery
-namespace_packages = true
-explicit_package_bases = true
-
-# Miscellaneous strictness
-no_implicit_reexport = true
-local_partial_types = true
+# The preset leaves these off or at `warn`, which passes. mypy's strict mode, the checker before this one, failed on
+# each.
+[tool.pyrefly.errors]
+implicit-reexport = "error"
+incompatible-comparison = "error"
+no-any-return-explicit = "error"
+redundant-cast = "error"
+unannotated-return = "error"
+unreachable = "error"
+untyped-function-decorator = "error"
+unused-type-ignore = "error"
