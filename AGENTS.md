@@ -9,7 +9,7 @@ tilemath is a typed drop-in replacement for [mercantile](https://github.com/mapb
 ```sh
 make install                            # uv sync, with every extra and dev tool
 make fmt                                # rewrite files with ruff
-make lint                               # check only: ruff, mypy --strict, codespell
+make lint                               # check only: ruff, pyrefly (strict), codespell
 make test                               # every test
 uv run pytest tests/test_transforms.py  # one file; add -k <name> for one test, -s to see its output
 uv build                                # the wheel and sdist, versioned from the latest `v*` tag

@@ -130,14 +130,14 @@ def tile(lng: float, lat: float, zoom: int, truncate: bool = False) -> Tile:
         # To address loss of precision in round-tripping between tile
         # and lng/lat, points within EPSILON of the right side of a tile
         # are counted in the next tile over.
-        xtile = int(math.floor((x + EPSILON) * z2))
+        xtile = math.floor((x + EPSILON) * z2)
 
     if y <= 0:
         ytile = 0
     elif y >= 1:
         ytile = int(z2 - 1)
     else:
-        ytile = int(math.floor((y + EPSILON) * z2))
+        ytile = math.floor((y + EPSILON) * z2)
 
     return Tile(x=xtile, y=ytile, z=zoom)
 
@@ -1092,7 +1092,7 @@ def _parse_tile_arg(*tile: TileArg) -> Tile:
         msg = f"Invalid tile arguments: {tile!r}"
         raise TileArgParsingError(msg)
 
-    return Tile(*tile)  # type: ignore
+    return Tile(*tile)  # pyrefly: ignore[bad-argument-type]  # `all` above checked each, but narrows nothing
 
 
 def _get_bbox_zoom(
@@ -1179,11 +1179,11 @@ def _parse_bbox_args(*bbox: LngLatBbox | LngLat | float) -> tuple[float, float, 
                 west = south = east = north = single_arg
         elif len(bbox) == 2:
             # Two arguments - treat as LngLat point
-            west, south = bbox  # type: ignore[assignment]
+            west, south = bbox  # pyrefly: ignore[bad-assignment]  # two arguments are two floats
             east, north = west, south
         elif len(bbox) == 4:
             # Four arguments - treat as bbox
-            west, south, east, north = bbox  # type: ignore[assignment]
+            west, south, east, north = bbox  # pyrefly: ignore[bad-assignment]  # four arguments are four floats
         else:
             raise ValueError(f"Expected 1, 2, or 4 arguments, got {len(bbox)}")
 

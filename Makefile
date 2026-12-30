@@ -21,7 +21,7 @@ install: ## Install the project's dependencies with uv (**including all extras a
 lint: ## Run linters and formatting check
 	uv run ruff format --check src tests typings
 	uv run ruff check src tests typings
-	uv run mypy src tests
+	uv run pyrefly check
 	uv run codespell src tests README.md CONTRIBUTING.md
 
 test: ## Run tests
@@ -41,6 +41,5 @@ clean: ## Clean up build artifacts and caches
 	-rm -rf dist/
 	-rm -rf *.egg-info/
 	-rm -rf .pytest_cache/
-	-rm -rf .mypy_cache/
 	-rm -rf .venv/
 	-find . -type d -name "__pycache__" -exec rm -rf {} +

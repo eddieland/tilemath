@@ -53,7 +53,7 @@ make
 
 # Individual operations:
 make install    # Install/sync all dependencies
-make lint       # Run ruff, mypy and codespell checks
+make lint       # Run ruff, pyrefly and codespell checks
 make test       # Execute test suite
 make build      # Create distribution packages
 make clean      # Remove build artifacts
@@ -109,7 +109,7 @@ uv tool install --editable .
 ### Recommended Extensions (VSCode/Cursor/Windsurf)
 
 - [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
-- [Mypy Type Checker](https://marketplace.visualstudio.com/items?itemName=ms-python.mypy-type-checker) for type checking
+- [Pyrefly](https://marketplace.visualstudio.com/items?itemName=meta.pyrefly) for type checking
 
 ### Virtual Environment
 
@@ -178,7 +178,7 @@ Simply repeat the release creation process with a new version tag. The automatio
 ## Resources
 
 - [uv documentation](https://docs.astral.sh/uv/)
-- [mypy documentation](https://mypy.readthedocs.io/)
+- [pyrefly documentation](https://pyrefly.org/en/docs/)
 - [Project repository](https://github.com/eddieland/tilemath)
 
 ## Questions?
